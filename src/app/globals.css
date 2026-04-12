@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #fff4e0;
+  --color-cream: #fff8ec;
+  --color-cocoa: #4a2e1a;
+  --color-wood: #8a5a3b;
+  --color-wood-dark: #5c3a22;
+  --color-shelf-gold: #d9bd8a;
+  --font-serif: Georgia, Cambria, "Times New Roman", serif;
+}
+
+:root { color-scheme: light; }
+body { background: #fff4e0; }
