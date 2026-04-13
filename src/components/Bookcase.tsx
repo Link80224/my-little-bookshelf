@@ -16,6 +16,7 @@ type Props = {
   onAddFirst: () => void;
   onAddMore: () => void;
   onReorder: (newOrder: Book[]) => void;
+  shelfStyleClass: string;
 };
 
 function CobwebCorner({ side }: { side: "left" | "right" }) {
@@ -43,6 +44,7 @@ export default function Bookcase({
   onAddFirst,
   onAddMore,
   onReorder,
+  shelfStyleClass,
 }: Props) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -72,7 +74,7 @@ export default function Bookcase({
             Add your first book
           </button>
         </div>
-        <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
+        <div className={`h-[10px] ${shelfStyleClass}`} />
       </div>
     );
   }
@@ -102,7 +104,7 @@ export default function Bookcase({
                   </button>
                 )}
               </div>
-              <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
+              <div className={`h-[10px] ${shelfStyleClass}`} />
             </div>
           ))}
         </div>

@@ -1,22 +1,33 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Book, Shelf } from "@/lib/types";
+import type { Book, Shelf, UserProfile, InventoryItem } from "@/lib/types";
 import Bookcase from "@/components/Bookcase";
 import BookOpenView from "@/components/BookOpenView";
 import AddBookModal from "@/components/AddBookModal";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { woodColorToStyle } from "@/lib/wood-colors";
+import { getShelfStyle } from "@/lib/shelf-styles";
 
-type Props = { initialBooks: Book[]; userEmail: string };
+type Props = {
+  initialBooks: Book[];
+  userEmail: string;
+  profile: UserProfile;
+  initialInventory: InventoryItem[];
+};
 
-export default function ShelvesClient({ initialBooks, userEmail }: Props) {
+export default function ShelvesClient({ initialBooks, userEmail, profile, initialInventory }: Props) {
   void userEmail;
+  void initialInventory;
   const [books, setBooks] = useState<Book[]>(initialBooks);
   const [shelf, setShelf] = useState<Shelf>("read");
   const [openBook, setOpenBook] = useState<Book | null>(null);
   const [adding, setAdding] = useState(false);
 
   const router = useRouter();
+
+  const woodVars = woodColorToStyle(profile.wood_color);
+  const shelfStyleClass = getShelfStyle(profile.shelf_style).className;
 
   const visible = books.filter((b) => b.shelf === shelf);
 
@@ -31,7 +42,7 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
   const shelfInactiveClass = "font-normal hover:underline";
 
   return (
-    <div className="min-h-screen bg-parchment text-cocoa font-serif">
+    <div className="min-h-screen text-cocoa font-serif" style={{ ...woodVars, background: "var(--color-parchment)" }}>
       {/* Top menu bar */}
       <nav className="bg-cream border-b border-shelfGold">
         <div className="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between">
@@ -79,6 +90,7 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
           onOpenBook={setOpenBook}
           onAddFirst={() => setAdding(true)}
           onAddMore={() => setAdding(true)}
+          shelfStyleClass={shelfStyleClass}
           onReorder={async (newOrder) => {
             const otherShelfBooks = books.filter((b) => b.shelf !== shelf);
             const repositioned = newOrder.map((b, i) => ({ ...b, position: i }));

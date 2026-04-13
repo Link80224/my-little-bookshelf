@@ -14,5 +14,33 @@ export default async function ShelvesPage() {
     .order("position", { ascending: true });
   if (error) throw error;
 
-  return <ShelvesClient initialBooks={(data ?? []) as Book[]} userEmail={user.email ?? ""} />;
+  const { data: profileData } = await supabase
+    .from("user_profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  let profile = profileData;
+  if (!profile) {
+    const { data: created } = await supabase
+      .from("user_profiles")
+      .insert({ user_id: user.id })
+      .select()
+      .single();
+    profile = created;
+  }
+
+  const { data: inventory } = await supabase
+    .from("user_inventory")
+    .select("*")
+    .eq("user_id", user.id);
+
+  return (
+    <ShelvesClient
+      initialBooks={(data ?? []) as Book[]}
+      userEmail={user.email ?? ""}
+      profile={profile}
+      initialInventory={inventory ?? []}
+    />
+  );
 }
