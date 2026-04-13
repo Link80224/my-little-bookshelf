@@ -79,6 +79,20 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
           onOpenBook={setOpenBook}
           onAddFirst={() => setAdding(true)}
           onAddMore={() => setAdding(true)}
+          onReorder={async (newOrder) => {
+            const otherShelfBooks = books.filter((b) => b.shelf !== shelf);
+            const repositioned = newOrder.map((b, i) => ({ ...b, position: i }));
+            setBooks([...otherShelfBooks, ...repositioned]);
+            await Promise.all(
+              repositioned.map((b) =>
+                fetch(`/api/books/${b.id}`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ position: b.position }),
+                }),
+              ),
+            );
+          }}
         />
       </main>
 

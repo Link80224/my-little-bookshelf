@@ -1,4 +1,12 @@
 "use client";
+import {
+  DndContext,
+  DragEndEvent,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import { SortableContext, arrayMove, rectSortingStrategy } from "@dnd-kit/sortable";
 import type { Book } from "@/lib/types";
 import BookCover from "./BookCover";
 
@@ -7,6 +15,7 @@ type Props = {
   onOpenBook: (book: Book) => void;
   onAddFirst: () => void;
   onAddMore: () => void;
+  onReorder: (newOrder: Book[]) => void;
 };
 
 function CobwebCorner({ side }: { side: "left" | "right" }) {
@@ -28,7 +37,26 @@ function CobwebCorner({ side }: { side: "left" | "right" }) {
   );
 }
 
-export default function Bookcase({ books, onOpenBook, onAddFirst, onAddMore }: Props) {
+export default function Bookcase({
+  books,
+  onOpenBook,
+  onAddFirst,
+  onAddMore,
+  onReorder,
+}: Props) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+  );
+
+  function handleDragEnd(e: DragEndEvent) {
+    const { active, over } = e;
+    if (!over || active.id === over.id) return;
+    const oldIndex = books.findIndex((b) => b.id === active.id);
+    const newIndex = books.findIndex((b) => b.id === over.id);
+    if (oldIndex < 0 || newIndex < 0) return;
+    onReorder(arrayMove(books, oldIndex, newIndex));
+  }
+
   if (books.length === 0) {
     return (
       <div className="relative">
@@ -54,27 +82,31 @@ export default function Bookcase({ books, onOpenBook, onAddFirst, onAddMore }: P
   const lastRow = rows.length - 1;
 
   return (
-    <div className="space-y-3">
-      {rows.map((row, i) => (
-        <div key={i}>
-          <div className="flex flex-wrap items-end justify-start px-4 pt-6 bg-gradient-to-b from-parchment to-[#f6e3c1] rounded-t">
-            {row.map((book) => (
-              <BookCover key={book.id} book={book} onClick={onOpenBook} />
-            ))}
-            {i === lastRow && row.length < 6 && (
-              <button
-                type="button"
-                onClick={onAddMore}
-                aria-label="Add another book"
-                className="w-[90px] h-[135px] mx-1 border-2 border-dashed border-shelfGold bg-cream/40 rounded-sm flex items-center justify-center hover:bg-cream/80 hover:-translate-y-1 transition font-serif text-cocoa text-xs text-center px-2 leading-snug"
-              >
-                Add a book
-              </button>
-            )}
-          </div>
-          <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
+    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+      <SortableContext items={books.map((b) => b.id)} strategy={rectSortingStrategy}>
+        <div className="space-y-3">
+          {rows.map((row, i) => (
+            <div key={i}>
+              <div className="flex flex-wrap items-end justify-start px-4 pt-6 bg-gradient-to-b from-parchment to-[#f6e3c1] rounded-t">
+                {row.map((book) => (
+                  <BookCover key={book.id} book={book} onClick={onOpenBook} />
+                ))}
+                {i === lastRow && row.length < 6 && (
+                  <button
+                    type="button"
+                    onClick={onAddMore}
+                    aria-label="Add another book"
+                    className="w-[90px] h-[135px] mx-1 border-2 border-dashed border-shelfGold bg-cream/40 rounded-sm flex items-center justify-center hover:bg-cream/80 hover:-translate-y-1 transition font-serif text-cocoa text-xs text-center px-2 leading-snug"
+                  >
+                    Add a book
+                  </button>
+                )}
+              </div>
+              <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
+            </div>
+          ))}
         </div>
-      ))}
-    </div>
+      </SortableContext>
+    </DndContext>
   );
 }
