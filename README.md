@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Little Bookshelf
 
-## Getting Started
+A cozy web app for tracking the books you've read and the ones you want to
+read, styled like a warm wooden bookshelf with two-page spreads.
 
-First, run the development server:
+## Features (Phase 1)
+
+- Email + password sign-in via Supabase
+- Two shelves: **Read** and **TBR** (to be read)
+- Search Google Books to add any book
+- Real covers displayed face-out on wooden shelves
+- Click a book to open a two-page spread
+  - Read: cover, title/author, star rating, review, started/finished dates
+  - TBR: back-cover description, title/author, Amazon/Kindle/Audible links
+- Drag to reorder books on a shelf
+- Remove books from a shelf
+
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS v4
+- Supabase (auth + Postgres with row-level security)
+- Google Books API (no key required)
+- @dnd-kit for drag-and-drop
+- Framer Motion for the book-opening animation
+- Vitest for tests
+
+## Local development
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create `.env.local` with your Supabase credentials (see
+   `.env.local.example`):
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-key
+   ```
+
+3. In your Supabase project, run the SQL in
+   `supabase/migrations/0001_books.sql` (dashboard → SQL editor).
+
+4. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open http://localhost:3000.
+
+## Tests
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push this repo to GitHub.
+2. Go to https://vercel.com/new and import the repo.
+3. In **Environment Variables**, add:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Click **Deploy**. Vercel auto-detects Next.js.
+5. In Supabase → Authentication → URL Configuration, add your Vercel
+   production URL (e.g. `https://my-little-bookshelf.vercel.app`) to
+   **Site URL** and **Redirect URLs** so email confirmations work.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/            Next.js routes (App Router)
+    shelves/      Main bookshelf page
+    signin/       Sign in
+    signup/       Sign up
+    friends/      Placeholder (Phase 2)
+    api/          Books + Google Books API routes
+  components/     Bookcase, BookCover, BookOpenView, AddBookModal, etc.
+  lib/            Supabase clients, Google Books client, types
+supabase/migrations/   SQL migrations
+docs/superpowers/      Design spec and implementation plan
+```
