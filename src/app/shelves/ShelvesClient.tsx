@@ -5,7 +5,7 @@ import type { Book, Shelf, UserProfile, InventoryItem } from "@/lib/types";
 import Bookcase from "@/components/Bookcase";
 import BookOpenView from "@/components/BookOpenView";
 import AddBookModal from "@/components/AddBookModal";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import CoinBalance from "@/components/CoinBalance";
 import { woodColorToStyle } from "@/lib/wood-colors";
 import { getShelfStyle } from "@/lib/shelf-styles";
 
@@ -30,12 +30,6 @@ export default function ShelvesClient({ initialBooks, userEmail, profile, initia
   const shelfStyleClass = getShelfStyle(profile.shelf_style).className;
 
   const visible = books.filter((b) => b.shelf === shelf);
-
-  async function handleSignOut() {
-    const supabase = createSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    router.push("/signin");
-  }
 
   const menuItemBase = "font-serif text-sm px-3 py-1 transition-colors";
   const shelfActiveClass = "border-b-2 border-cocoa font-bold";
@@ -64,6 +58,16 @@ export default function ShelvesClient({ initialBooks, userEmail, profile, initia
               TBR
             </button>
             <span className="text-shelfGold opacity-60 select-none px-1">|</span>
+            <CoinBalance initial={profile.coins} />
+            <span className="text-shelfGold opacity-60 select-none px-1">|</span>
+            <button
+              type="button"
+              onClick={() => router.push("/shop")}
+              className={`${menuItemBase} ${shelfInactiveClass}`}
+            >
+              Shop
+            </button>
+            <span className="text-shelfGold opacity-60 select-none px-1">|</span>
             <button
               type="button"
               onClick={() => router.push("/friends")}
@@ -74,10 +78,10 @@ export default function ShelvesClient({ initialBooks, userEmail, profile, initia
             <span className="text-shelfGold opacity-60 select-none px-1">|</span>
             <button
               type="button"
-              onClick={handleSignOut}
+              onClick={() => router.push("/settings")}
               className={`${menuItemBase} ${shelfInactiveClass}`}
             >
-              Sign out
+              Settings
             </button>
           </div>
         </div>
