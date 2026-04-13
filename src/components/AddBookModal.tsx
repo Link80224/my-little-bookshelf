@@ -99,7 +99,18 @@ export default function AddBookModal({ onClose, onAdded, initialShelf }: Props) 
               <li key={r.google_books_id}>
                 <button
                   type="button"
-                  onClick={() => setPicked(r)}
+                  onClick={async () => {
+                    setPicked(r);
+                    const res = await fetch(
+                      `/api/google-books?id=${encodeURIComponent(r.google_books_id)}`,
+                    );
+                    if (res.ok) {
+                      const data = await res.json();
+                      if (data.description && data.description.length > (r.description?.length ?? 0)) {
+                        setPicked({ ...r, description: data.description });
+                      }
+                    }
+                  }}
                   className="w-full flex items-start gap-3 p-3 bg-white rounded border border-shelfGold hover:bg-parchment text-left"
                 >
                   {r.cover_url ? (
@@ -149,7 +160,7 @@ export default function AddBookModal({ onClose, onAdded, initialShelf }: Props) 
                 onClick={() => setShelf("tbr")}
                 className={`px-3 py-1 rounded ${shelf === "tbr" ? "bg-cocoa text-parchment" : "border border-shelfGold"}`}
               >
-                Add to To Read
+                Add to TBR
               </button>
             </div>
 

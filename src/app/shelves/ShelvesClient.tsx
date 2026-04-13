@@ -50,7 +50,7 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
               onClick={() => setShelf("tbr")}
               className={`${menuItemBase} ${shelf === "tbr" ? shelfActiveClass : shelfInactiveClass}`}
             >
-              To Read
+              TBR
             </button>
             <span className="text-shelfGold opacity-60 select-none px-1">|</span>
             <button

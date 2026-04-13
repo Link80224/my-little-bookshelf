@@ -28,3 +28,26 @@ export async function searchGoogleBooks(query: string): Promise<GoogleBookResult
     };
   });
 }
+
+function stripHtml(s: string): string {
+  return s
+    .replace(/<br\s*\/?>(\s*)/gi, "\n")
+    .replace(/<\/p>\s*<p>/gi, "\n\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+export async function fetchGoogleBookDetails(
+  id: string,
+): Promise<{ description: string | null }> {
+  const url = `https://www.googleapis.com/books/v1/volumes/${encodeURIComponent(id)}`;
+  const res = await fetch(url);
+  if (!res.ok) return { description: null };
+  const data = (await res.json()) as RawItem;
+  const desc = data.volumeInfo?.description ?? null;
+  return { description: desc ? stripHtml(desc) : null };
+}

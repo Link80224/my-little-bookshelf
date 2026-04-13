@@ -21,8 +21,12 @@ export default function BookOpenView({ book, onClose, onDelete }: Props) {
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
+          <div
+            className="flex flex-col items-center w-full max-w-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
           <motion.div
-            className="bg-cream text-cocoa font-serif grid grid-cols-2 max-w-2xl w-full rounded shadow-2xl relative"
+            className="bg-cream text-cocoa font-serif grid grid-cols-2 w-full rounded shadow-2xl relative"
             style={{
               boxShadow: "0 10px 40px rgba(74,46,26,0.4), 0 0 0 2px #d9bd8a",
             }}
@@ -40,17 +44,6 @@ export default function BookOpenView({ book, onClose, onDelete }: Props) {
             )}
             <button
               type="button"
-              onClick={() => {
-                if (confirm(`Remove "${book.title}" from your shelf?`)) {
-                  onDelete(book);
-                }
-              }}
-              className="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs text-wood hover:text-cocoa underline font-serif"
-            >
-              Remove from shelf
-            </button>
-            <button
-              type="button"
               onClick={onClose}
               aria-label="Close"
               className="absolute -top-3 -right-3 bg-cocoa text-parchment rounded-full w-8 h-8 leading-none text-xl"
@@ -58,6 +51,18 @@ export default function BookOpenView({ book, onClose, onDelete }: Props) {
               ×
             </button>
           </motion.div>
+          <button
+            type="button"
+            onClick={() => {
+              if (confirm(`Remove "${book.title}" from your shelf?`)) {
+                onDelete(book);
+              }
+            }}
+            className="mt-4 text-sm text-parchment/80 hover:text-parchment underline font-serif"
+          >
+            Remove from shelf
+          </button>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
