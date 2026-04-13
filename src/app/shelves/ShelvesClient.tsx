@@ -3,18 +3,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Book, Shelf } from "@/lib/types";
 import Bookcase from "@/components/Bookcase";
+import BookOpenView from "@/components/BookOpenView";
+import AddBookModal from "@/components/AddBookModal";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Props = { initialBooks: Book[]; userEmail: string };
 
 export default function ShelvesClient({ initialBooks, userEmail }: Props) {
+  void userEmail;
   const [books, setBooks] = useState<Book[]>(initialBooks);
   const [shelf, setShelf] = useState<Shelf>("read");
   const [openBook, setOpenBook] = useState<Book | null>(null);
-  const [adding, setAdding] = useState(false); // used by future task
-
-  void setBooks;
-  void adding;
+  const [adding, setAdding] = useState(false);
 
   const router = useRouter();
 
@@ -55,14 +55,6 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
             <span className="text-shelfGold opacity-60 select-none px-1">|</span>
             <button
               type="button"
-              onClick={() => setAdding(true)}
-              className={`${menuItemBase} ${shelfInactiveClass}`}
-            >
-              Add a Book
-            </button>
-            <span className="text-shelfGold opacity-60 select-none px-1">|</span>
-            <button
-              type="button"
               onClick={() => router.push("/friends")}
               className={`${menuItemBase} ${shelfInactiveClass}`}
             >
@@ -86,19 +78,18 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
           books={visible}
           onOpenBook={setOpenBook}
           onAddFirst={() => setAdding(true)}
+          onAddMore={() => setAdding(true)}
         />
       </main>
 
-      {/* Book detail modal (placeholder, replaced in later task) */}
-      {openBook && (
-        <div
-          className="fixed inset-0 bg-black/40 flex items-center justify-center"
-          onClick={() => setOpenBook(null)}
-        >
-          <div className="bg-cream p-6 rounded font-serif text-cocoa">
-            {openBook.title}
-          </div>
-        </div>
+      <BookOpenView book={openBook} onClose={() => setOpenBook(null)} />
+
+      {adding && (
+        <AddBookModal
+          initialShelf={shelf}
+          onClose={() => setAdding(false)}
+          onAdded={(book) => setBooks((prev) => [...prev, book])}
+        />
       )}
     </div>
   );

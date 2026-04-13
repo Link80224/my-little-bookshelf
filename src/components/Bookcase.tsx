@@ -6,6 +6,7 @@ type Props = {
   books: Book[];
   onOpenBook: (book: Book) => void;
   onAddFirst: () => void;
+  onAddMore: () => void;
 };
 
 function CobwebCorner({ side }: { side: "left" | "right" }) {
@@ -27,7 +28,7 @@ function CobwebCorner({ side }: { side: "left" | "right" }) {
   );
 }
 
-export default function Bookcase({ books, onOpenBook, onAddFirst }: Props) {
+export default function Bookcase({ books, onOpenBook, onAddFirst, onAddMore }: Props) {
   if (books.length === 0) {
     return (
       <div className="relative">
@@ -50,6 +51,7 @@ export default function Bookcase({ books, onOpenBook, onAddFirst }: Props) {
 
   const rows: Book[][] = [];
   for (let i = 0; i < books.length; i += 6) rows.push(books.slice(i, i + 6));
+  const lastRow = rows.length - 1;
 
   return (
     <div className="space-y-3">
@@ -59,6 +61,16 @@ export default function Bookcase({ books, onOpenBook, onAddFirst }: Props) {
             {row.map((book) => (
               <BookCover key={book.id} book={book} onClick={onOpenBook} />
             ))}
+            {i === lastRow && row.length < 6 && (
+              <button
+                type="button"
+                onClick={onAddMore}
+                aria-label="Add another book"
+                className="w-[90px] h-[135px] mx-1 border-2 border-dashed border-shelfGold bg-cream/40 rounded-sm flex items-center justify-center hover:bg-cream/80 hover:-translate-y-1 transition font-serif text-cocoa text-xs text-center px-2 leading-snug"
+              >
+                Add a book
+              </button>
+            )}
           </div>
           <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
         </div>
