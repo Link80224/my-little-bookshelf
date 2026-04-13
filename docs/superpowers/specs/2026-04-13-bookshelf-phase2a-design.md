@@ -196,7 +196,8 @@ Route: `/settings`. Sections:
 1. **Wood color** — radio-button or dropdown picker of owned wood colors.
 2. **Shelf style** — picker of owned shelf styles.
 3. **Hide decorations** — toggle. When on, the shelves page renders books
-   only, as in Phase 1.
+   only, as in Phase 1. The inventory drawer is also hidden. Owned items
+   are preserved and reappear when the toggle is turned off.
 4. **Account** — displays email. Sign-out button.
 
 Save is instant on change (no separate Save button). Sign-out button moves
