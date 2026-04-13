@@ -2,20 +2,34 @@
 
 Captured from user during Phase 1 build. Not in scope for Phase 1.
 
-## Continue a Series (Suggestions section)
+## Discover / Recommendations page
 
-On a future "Suggestions" page, show a section called "Continue a series" that
-detects partial series in the user's Read shelf and surfaces the next unread
-book(s). Example: if the user has *The Way of Kings*, *Words of Radiance*, and
-*Oathbringer* on Read but not *Rhythm of War*, show *Rhythm of War* as a
+One unified "Discover" page with several sections, each their own algorithm:
+
+### Popular right now
+A feed of the most-added and most-reviewed books across all users over a
+rolling time window (e.g., last 14 days). Simple count-based sort.
+
+### For you (taste-based)
+Recommendations derived from what the user has read and rated highly. A
+lightweight approach: find users with overlapping high-rated books, surface
+books those users loved that the current user hasn't added yet
+(collaborative filtering, lite version).
+
+### Continue a series
+Detects partial series in the user's Read shelf and surfaces the next unread
+book(s). Example: if the user has *The Way of Kings*, *Words of Radiance*,
+and *Oathbringer* on Read but not *Rhythm of War*, show *Rhythm of War* as a
 continuation suggestion.
 
-Needs:
+Needs (across all three sections):
 - A way to identify a "series" and which book is book N. Google Books has
   `volumeInfo.seriesInfo` on some titles; otherwise we need an external source
   (Open Library, Hardcover, or a curated mapping).
-- The user must be able to dismiss a series so it stops showing up ("take it
-  off the list"). Store dismissed series IDs per user.
+- The user must be able to dismiss any suggestion so it stops showing up
+  ("take it off the list"). Store dismissed book/series IDs per user.
+- Enough users on the site for popular/taste-based to be meaningful. Early on
+  these sections may be sparse or empty.
 
 ## Friend messaging + recommendations
 
@@ -30,14 +44,20 @@ Needs:
 - "Recommend" button on any book spread that opens a friend picker.
 - Realtime updates via Supabase Realtime.
 
-## Account customization + virtual pet
+## Account customization + coins + shop
 
-On signup, let the user customize their bookshelf (wood color, shelf style,
-wallpaper behind it, etc.) and pick a pet from a roster. The pet lives on the
-shelves alongside the books.
+Phase 2a scope. On signup, let the user customize their bookshelf (wood color,
+shelf style, wallpaper behind it, etc.). Reading a book earns in-app currency
+("coins"). Coins are spent in a shop to buy decorations (lamps, plants, framed
+art) and to unlock rarer wood colors / shelf styles.
 
-Reading a book earns in-app currency ("coins"). Coins are spent in a shop to
-buy decorations (lamps, plants, framed art) and toys for the pet.
+## Virtual pet (deferred)
+
+Original idea was a Tamagotchi-style pet that lives on the shelves. Deferred
+from Phase 2a because the art pipeline, animation state machine, and happiness
+mechanics are a lot of work for a feature we're not sure we want yet. Revisit
+after Phase 2a ships — if the app feels like it needs a companion, brainstorm
+a Phase 2b for the pet. If not, leave it out.
 
 Needs:
 - `user_profiles` table: theme colors, shelf style, pet choice, coin balance.
