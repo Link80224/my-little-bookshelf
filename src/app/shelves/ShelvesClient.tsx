@@ -82,7 +82,17 @@ export default function ShelvesClient({ initialBooks, userEmail }: Props) {
         />
       </main>
 
-      <BookOpenView book={openBook} onClose={() => setOpenBook(null)} />
+      <BookOpenView
+        book={openBook}
+        onClose={() => setOpenBook(null)}
+        onDelete={async (book) => {
+          const res = await fetch(`/api/books/${book.id}`, { method: "DELETE" });
+          if (res.ok) {
+            setBooks((prev) => prev.filter((b) => b.id !== book.id));
+            setOpenBook(null);
+          }
+        }}
+      />
 
       {adding && (
         <AddBookModal

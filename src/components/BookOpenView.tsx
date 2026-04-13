@@ -4,9 +4,13 @@ import type { Book } from "@/lib/types";
 import ReadBookPages from "./ReadBookPages";
 import TbrBookPages from "./TbrBookPages";
 
-type Props = { book: Book | null; onClose: () => void };
+type Props = {
+  book: Book | null;
+  onClose: () => void;
+  onDelete: (book: Book) => void;
+};
 
-export default function BookOpenView({ book, onClose }: Props) {
+export default function BookOpenView({ book, onClose, onDelete }: Props) {
   return (
     <AnimatePresence>
       {book && (
@@ -34,6 +38,17 @@ export default function BookOpenView({ book, onClose }: Props) {
             ) : (
               <TbrBookPages book={book} />
             )}
+            <button
+              type="button"
+              onClick={() => {
+                if (confirm(`Remove "${book.title}" from your shelf?`)) {
+                  onDelete(book);
+                }
+              }}
+              className="absolute bottom-3 left-1/2 -translate-x-1/2 text-xs text-wood hover:text-cocoa underline font-serif"
+            >
+              Remove from shelf
+            </button>
             <button
               type="button"
               onClick={onClose}
