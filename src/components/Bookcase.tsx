@@ -1,27 +1,64 @@
 "use client";
 import type { Book } from "@/lib/types";
-import BookSpine from "./BookSpine";
+import BookCover from "./BookCover";
 
-type Props = { books: Book[]; onOpenBook: (book: Book) => void; emptyLabel: string };
+type Props = {
+  books: Book[];
+  onOpenBook: (book: Book) => void;
+  onAddFirst: () => void;
+};
 
-export default function Bookcase({ books, onOpenBook, emptyLabel }: Props) {
+function CobwebCorner({ side }: { side: "left" | "right" }) {
+  return (
+    <span
+      aria-hidden
+      className="absolute top-0 w-24 h-24 opacity-30 pointer-events-none"
+      style={{
+        [side]: 0,
+        transform: side === "right" ? "scaleX(-1)" : undefined,
+        backgroundImage:
+          "radial-gradient(circle at top left, transparent 40%, rgba(90,55,30,0.35) 40%, rgba(90,55,30,0.35) 41%, transparent 41%), " +
+          "radial-gradient(circle at top left, transparent 55%, rgba(90,55,30,0.3) 55%, rgba(90,55,30,0.3) 56%, transparent 56%), " +
+          "linear-gradient(135deg, transparent 48%, rgba(90,55,30,0.3) 48%, rgba(90,55,30,0.3) 49%, transparent 49%), " +
+          "linear-gradient(112deg, transparent 48%, rgba(90,55,30,0.3) 48%, rgba(90,55,30,0.3) 49%, transparent 49%), " +
+          "linear-gradient(157deg, transparent 48%, rgba(90,55,30,0.3) 48%, rgba(90,55,30,0.3) 49%, transparent 49%)",
+      }}
+    />
+  );
+}
+
+export default function Bookcase({ books, onOpenBook, onAddFirst }: Props) {
   if (books.length === 0) {
     return (
-      <div className="rounded-lg bg-cream p-12 text-center opacity-80">
-        <p>{emptyLabel}</p>
+      <div className="relative">
+        <CobwebCorner side="left" />
+        <CobwebCorner side="right" />
+        <div className="flex items-end justify-center px-4 pt-16 pb-0 bg-gradient-to-b from-parchment to-[#f6e3c1] rounded-t min-h-[160px]">
+          <button
+            type="button"
+            onClick={onAddFirst}
+            aria-label="Add your first book"
+            className="w-[100px] h-[150px] border-2 border-dashed border-shelfGold bg-cream/40 rounded-sm flex items-center justify-center hover:bg-cream/80 hover:-translate-y-1 transition font-serif text-cocoa text-xs text-center px-2 leading-snug"
+          >
+            Add your first book
+          </button>
+        </div>
+        <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
       </div>
     );
   }
 
   const rows: Book[][] = [];
-  for (let i = 0; i < books.length; i += 8) rows.push(books.slice(i, i + 8));
+  for (let i = 0; i < books.length; i += 6) rows.push(books.slice(i, i + 6));
 
   return (
     <div className="space-y-3">
       {rows.map((row, i) => (
         <div key={i}>
-          <div className="flex items-end justify-start px-4 pt-6 bg-gradient-to-b from-parchment to-[#f6e3c1] rounded-t">
-            {row.map((book) => <BookSpine key={book.id} book={book} onClick={onOpenBook} />)}
+          <div className="flex flex-wrap items-end justify-start px-4 pt-6 bg-gradient-to-b from-parchment to-[#f6e3c1] rounded-t">
+            {row.map((book) => (
+              <BookCover key={book.id} book={book} onClick={onOpenBook} />
+            ))}
           </div>
           <div className="h-[10px] bg-wood rounded-b shadow-[0_2px_0_#5c3a22]" />
         </div>

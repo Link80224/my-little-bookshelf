@@ -9,8 +9,8 @@ export default function ShelfToggle({ current, onChange }: Props) {
   const inactive = "bg-cream text-cocoa border border-shelfGold";
   return (
     <div className="flex gap-2">
-      <button onClick={() => onChange("read")} className={`${base} ${current === "read" ? active : inactive}`}>📖 Read</button>
-      <button onClick={() => onChange("tbr")} className={`${base} ${current === "tbr" ? active : inactive}`}>✨ TBR</button>
+      <button onClick={() => onChange("read")} className={`${base} ${current === "read" ? active : inactive}`}>Read</button>
+      <button onClick={() => onChange("tbr")} className={`${base} ${current === "tbr" ? active : inactive}`}>To Read</button>
     </div>
   );
 }
