@@ -58,3 +58,21 @@ create policy "users read own transactions" on public.coin_transactions
   for select using (auth.uid() = user_id);
 create policy "users insert own transactions" on public.coin_transactions
   for insert with check (auth.uid() = user_id);
+
+create or replace function public.increment_user_coins(
+  p_user_id uuid,
+  p_amount integer
+) returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update public.user_profiles
+  set coins = coins + p_amount
+  where user_id = p_user_id;
+end;
+$$;
+
+revoke all on function public.increment_user_coins(uuid, integer) from public;
+grant execute on function public.increment_user_coins(uuid, integer) to authenticated;
