@@ -48,9 +48,10 @@ Needs:
 - Pet animation/placement layer on top of the bookshelf render.
 - Customize page in Settings.
 
-## Admin account
+## Admin accounts
 
-A single (or small set of) admin user(s) with a dashboard showing:
+Support **multiple** admin users (not just one). Any admin can promote another
+user to admin from the admin dashboard. Admins get a dashboard showing:
 - Total users, daily active users, signup trend
 - Books added / read / reviewed over time
 - Most popular books
@@ -61,6 +62,11 @@ A single (or small set of) admin user(s) with a dashboard showing:
 Needs:
 - `is_admin` flag on `user_profiles`, gated by RLS so only admins can read
   aggregate data and mutate other users' rows.
+- A "promote to admin" action on the admin user list (only admins can call
+  it). The very first admin has to be set manually via SQL in the Supabase
+  dashboard; after that, admins can make each other.
+- Audit log of admin actions (`who`, `what`, `when`) so if two admins disagree
+  we can see who did what.
 - `/admin` route protected by middleware/proxy check.
 - Simple charts (recharts or similar).
 
