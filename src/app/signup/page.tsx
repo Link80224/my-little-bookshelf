@@ -18,7 +18,7 @@ export default function SignUpPage() {
     const { error } = await supabase.auth.signUp({ email, password });
     setLoading(false);
     if (error) { setError(error.message); return; }
-    router.push("/shelves");
+    router.push("/onboarding");
   }
 
   return (
