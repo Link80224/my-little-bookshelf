@@ -12,3 +12,54 @@
 
 :root { color-scheme: light; }
 body { background: #fff4e0; }
+
+/* Shelf style variants. Each class is applied to the shelf base strip under
+   a row of books. Phase 2a shipped six styles; customization lives in
+   src/lib/shelf-styles.ts. */
+
+.shelf-classic {
+  background: var(--color-wood);
+  box-shadow: 0 2px 0 var(--color-woodDark);
+  border-radius: 0 0 4px 4px;
+}
+
+.shelf-rustic {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-wood),
+    var(--color-wood) 12px,
+    var(--color-woodDark) 13px,
+    var(--color-wood) 14px
+  );
+  box-shadow: 0 2px 0 var(--color-woodDark);
+  border-radius: 0 0 2px 2px;
+}
+
+.shelf-cottage {
+  background: var(--color-wood);
+  box-shadow: 0 3px 0 var(--color-woodDark);
+  border-radius: 0 0 14px 14px;
+}
+
+.shelf-modern {
+  background: var(--color-wood);
+  box-shadow: 0 1px 0 var(--color-woodDark);
+  border-radius: 0;
+}
+
+.shelf-fantasy {
+  background: linear-gradient(
+    180deg,
+    var(--color-wood) 0%,
+    var(--color-woodDark) 100%
+  );
+  box-shadow: 0 2px 0 var(--color-woodDark),
+    0 4px 0 var(--color-shelfGold);
+  border-radius: 0 0 6px 6px;
+}
+
+.shelf-industrial {
+  background: var(--color-wood);
+  box-shadow: 0 2px 0 var(--color-woodDark), inset 0 1px 0 rgba(0, 0, 0, 0.4);
+  border-radius: 0;
+}
