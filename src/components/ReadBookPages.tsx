@@ -26,7 +26,7 @@ function fmt(date: string | null): string {
 export default function ReadBookPages({ book }: { book: Book }) {
   return (
     <>
-      <div className="p-6 min-h-[320px] flex flex-col items-center">
+      <div className="p-6 h-[440px] flex flex-col items-center overflow-y-auto">
         {book.cover_url ? (
           <img
             src={book.cover_url}
@@ -42,8 +42,8 @@ export default function ReadBookPages({ book }: { book: Book }) {
           <Stars rating={book.rating} />
         </div>
       </div>
-      <div className="p-6 min-h-[320px]">
-        <h4 className="font-serif text-sm mb-2">My Review</h4>
+      <div className="p-6 h-[440px] overflow-y-auto">
+        <h4 className="font-serif text-sm mb-2 sticky top-0 bg-cream pb-1">My Review</h4>
         <p className="text-sm leading-relaxed whitespace-pre-wrap">
           {book.review ?? <em className="opacity-60">No review yet.</em>}
         </p>

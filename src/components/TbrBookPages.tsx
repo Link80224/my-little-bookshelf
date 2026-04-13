@@ -5,15 +5,17 @@ export default function TbrBookPages({ book }: { book: Book }) {
   const links = buildPurchaseLinks(book.title, book.author);
   return (
     <>
-      <div className="p-6 min-h-[320px] overflow-y-auto">
-        <h4 className="font-serif text-sm mb-2">From the back cover</h4>
+      <div className="p-6 h-[440px] overflow-y-auto">
+        <h4 className="font-serif text-sm mb-2 sticky top-0 bg-cream pb-1">
+          From the back cover
+        </h4>
         <p className="text-sm leading-relaxed whitespace-pre-wrap">
           {book.description ?? (
             <em className="opacity-60">No description available.</em>
           )}
         </p>
       </div>
-      <div className="p-6 min-h-[320px] flex flex-col items-center text-center">
+      <div className="p-6 h-[440px] flex flex-col items-center text-center">
         {book.cover_url && (
           <img
             src={book.cover_url}
