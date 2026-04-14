@@ -95,7 +95,7 @@ export default function Bookcase({
             Add your first book
           </button>
         </div>
-        <div className={`h-[10px] ${shelfStyleClass}`} />
+        <div className={shelfStyleClass} />
       </div>
     );
   }
@@ -162,7 +162,7 @@ export default function Bookcase({
                     </button>
                   )}
                 </div>
-                <div className={`h-[10px] ${shelfStyleClass}`} />
+                <div className={shelfStyleClass} />
               </div>
             );
           })}

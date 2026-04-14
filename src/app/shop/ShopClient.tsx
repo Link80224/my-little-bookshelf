@@ -2,6 +2,100 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SHOP_CATALOG, type ShopItem } from "@/lib/shop-catalog";
+import { WOOD_COLORS } from "@/lib/wood-colors";
+import { SHELF_STYLES } from "@/lib/shelf-styles";
+import {
+  BookOpen,
+  Cat,
+  Clock,
+  Coffee,
+  Feather,
+  Flame,
+  Flower2,
+  Gem,
+  Globe,
+  Image as ImageIcon,
+  Lamp,
+  Leaf,
+  ScrollText,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+
+const DECORATION_ICON: Record<string, LucideIcon> = {
+  bookend_owl: Feather,
+  succulent: Flower2,
+  candle: Flame,
+  mug: Coffee,
+  lamp: Lamp,
+  frame_landscape: ImageIcon,
+  fern: Leaf,
+  clock: Clock,
+  owl: Feather,
+  papers: ScrollText,
+  cat: Cat,
+  globe: Globe,
+  tea_set: Coffee,
+  crystal_lamp: Gem,
+  bookends_ornate: BookOpen,
+};
+
+function ItemPreview({ item }: { item: ShopItem }) {
+  if (item.kind === "decoration") {
+    const Icon = DECORATION_ICON[item.sprite] ?? Sparkles;
+    return (
+      <div className="aspect-square bg-parchment rounded mb-3 flex items-center justify-center">
+        <Icon
+          size={64}
+          strokeWidth={1.5}
+          className="text-cocoa"
+          aria-hidden
+        />
+      </div>
+    );
+  }
+  if (item.kind === "wood_color") {
+    const preset = WOOD_COLORS[item.wood_color_id];
+    return (
+      <div
+        className="aspect-square rounded mb-3"
+        style={{
+          background: `linear-gradient(135deg, ${preset.vars["--color-wood"]} 0%, ${preset.vars["--color-woodDark"]} 100%)`,
+        }}
+      />
+    );
+  }
+  const preset = SHELF_STYLES[item.shelf_style_id];
+  return (
+    <div
+      className="aspect-square rounded mb-3 bg-parchment flex flex-col justify-end overflow-hidden"
+      style={
+        {
+          "--color-wood": "#8b5a2b",
+          "--color-woodDark": "#5a3a1a",
+        } as React.CSSProperties
+      }
+    >
+      <div className="flex items-end justify-center gap-1 px-3">
+        {[
+          { h: 48, c: "#8b3a3a" },
+          { h: 56, c: "#2f5d3a" },
+          { h: 44, c: "#3a4f7a" },
+          { h: 52, c: "#8a6d1f" },
+          { h: 48, c: "#5a2f5a" },
+          { h: 54, c: "#2f6d6d" },
+        ].map((b, i) => (
+          <div
+            key={i}
+            style={{ height: b.h, background: b.c, width: 12 }}
+            className="rounded-t-sm"
+          />
+        ))}
+      </div>
+      <div className={preset.className} />
+    </div>
+  );
+}
 
 type Props = { initialCoins: number; ownedItemIds: string[] };
 
@@ -83,9 +177,7 @@ export default function ShopClient({ initialCoins, ownedItemIds }: Props) {
                 key={item.id}
                 className="bg-cream border border-shelfGold rounded p-4 flex flex-col"
               >
-                <div className="aspect-square bg-parchment rounded mb-3 flex items-center justify-center text-xs opacity-60">
-                  {item.kind === "decoration" ? `[${item.size}]` : item.name}
-                </div>
+                <ItemPreview item={item} />
                 <div className="font-bold mb-1">{item.name}</div>
                 <div className="text-sm mb-3">{item.price} coins</div>
                 {isOwned ? (

@@ -15,51 +15,140 @@ body { background: #fff4e0; }
 
 /* Shelf style variants. Each class is applied to the shelf base strip under
    a row of books. Phase 2a shipped six styles; customization lives in
-   src/lib/shelf-styles.ts. */
+   src/lib/shelf-styles.ts. Each style controls its own height via min-height
+   and may use ::before/::after for accents above/below the base plank. */
 
 .shelf-classic {
-  background: var(--color-wood);
-  box-shadow: 0 2px 0 var(--color-woodDark);
+  position: relative;
+  min-height: 14px;
+  background: linear-gradient(180deg, var(--color-wood) 0%, var(--color-woodDark) 100%);
+  box-shadow: 0 3px 0 var(--color-woodDark), 0 5px 6px rgba(0, 0, 0, 0.15);
   border-radius: 0 0 4px 4px;
 }
 
 .shelf-rustic {
+  position: relative;
+  min-height: 20px;
   background: repeating-linear-gradient(
     90deg,
-    var(--color-wood),
-    var(--color-wood) 12px,
-    var(--color-woodDark) 13px,
-    var(--color-wood) 14px
+    var(--color-wood) 0,
+    var(--color-wood) 22px,
+    var(--color-woodDark) 22px,
+    var(--color-woodDark) 26px
   );
-  box-shadow: 0 2px 0 var(--color-woodDark);
-  border-radius: 0 0 2px 2px;
+  box-shadow: 0 4px 0 var(--color-woodDark), 0 7px 8px rgba(0, 0, 0, 0.25);
+  border-radius: 0;
+}
+
+.shelf-rustic::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-woodDark);
+  opacity: 0.6;
 }
 
 .shelf-cottage {
+  position: relative;
+  min-height: 18px;
   background: var(--color-wood);
-  box-shadow: 0 3px 0 var(--color-woodDark);
-  border-radius: 0 0 14px 14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 0 var(--color-woodDark),
+    0 8px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 22px 22px / 0 0 14px 14px;
+}
+
+.shelf-cottage::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 4px;
+  right: 4px;
+  height: 4px;
+  background: var(--color-wood);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .shelf-modern {
-  background: var(--color-wood);
-  box-shadow: 0 1px 0 var(--color-woodDark);
+  position: relative;
+  min-height: 4px;
+  background: var(--color-woodDark);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
   border-radius: 0;
 }
 
 .shelf-fantasy {
+  position: relative;
+  min-height: 18px;
   background: linear-gradient(
     180deg,
     var(--color-wood) 0%,
     var(--color-woodDark) 100%
   );
-  box-shadow: 0 2px 0 var(--color-woodDark),
-    0 4px 0 var(--color-shelfGold);
-  border-radius: 0 0 6px 6px;
+  box-shadow:
+    0 3px 0 var(--color-shelfGold),
+    0 5px 0 var(--color-woodDark),
+    0 9px 12px rgba(0, 0, 0, 0.25);
+  border-radius: 0 0 8px 8px;
+}
+
+.shelf-fantasy::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-shelfGold);
+  box-shadow: 0 1px 2px rgba(212, 175, 55, 0.5);
+}
+
+.shelf-fantasy::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 3px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--color-shelfGold) 0%,
+    transparent 70%
+  );
+  opacity: 0.5;
 }
 
 .shelf-industrial {
-  background: var(--color-wood);
-  box-shadow: 0 2px 0 var(--color-woodDark), inset 0 1px 0 rgba(0, 0, 0, 0.4);
+  position: relative;
+  min-height: 16px;
+  background: linear-gradient(180deg, #6a6a72 0%, #2a2a32 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    0 3px 0 #15151a,
+    0 6px 8px rgba(0, 0, 0, 0.4);
   border-radius: 0;
+}
+
+.shelf-industrial::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: radial-gradient(
+    circle at 8px 2px,
+    #b8b8c0 0 2px,
+    transparent 2.5px
+  );
+  background-size: 28px 5px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
 }

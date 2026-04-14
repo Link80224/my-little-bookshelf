@@ -83,6 +83,7 @@ export async function PATCH(request: Request) {
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const body = (await request.json()) as PatchBody;
+  await ensureProfile(supabase, user.id);
 
   if (body.wood_color !== undefined) {
     const isStarter = STARTER_WOOD_COLORS.includes(body.wood_color);

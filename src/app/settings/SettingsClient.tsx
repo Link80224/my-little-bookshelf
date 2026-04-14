@@ -126,8 +126,26 @@ export default function SettingsClient({ email, profile, ownedItemIds }: Props) 
                   style === id ? "ring-2 ring-cocoa" : ""
                 }`}
               >
-                <div className="mb-2">{SHELF_STYLES[id].name}</div>
-                <div className={`h-3 ${SHELF_STYLES[id].className}`} />
+                <div className="mb-3">{SHELF_STYLES[id].name}</div>
+                <div className="flex flex-col justify-end overflow-hidden rounded bg-parchment/60">
+                  <div className="flex items-end justify-center gap-1 pt-4">
+                    {[
+                      { h: 60, c: "#8b3a3a" },
+                      { h: 68, c: "#2f5d3a" },
+                      { h: 54, c: "#3a4f7a" },
+                      { h: 64, c: "#8a6d1f" },
+                      { h: 58, c: "#5a2f5a" },
+                      { h: 66, c: "#2f6d6d" },
+                    ].map((b, i) => (
+                      <div
+                        key={i}
+                        style={{ height: b.h, background: b.c, width: 14 }}
+                        className="rounded-t-sm"
+                      />
+                    ))}
+                  </div>
+                  <div className={SHELF_STYLES[id].className} />
+                </div>
               </button>
             ))}
           </div>
