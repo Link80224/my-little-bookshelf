@@ -24,3 +24,49 @@ export type GoogleBookResult = {
   cover_url: string | null;
   description: string | null;
 };
+
+export type WoodColorId =
+  | "oak"
+  | "walnut"
+  | "ashwood"
+  | "cherry"
+  | "ebony"
+  | "driftwood"
+  | "painted_white"
+  | "moss";
+
+export type ShelfStyleId =
+  | "classic"
+  | "rustic"
+  | "cottage"
+  | "modern"
+  | "fantasy"
+  | "industrial";
+
+export type UserProfile = {
+  user_id: string;
+  coins: number;
+  wood_color: WoodColorId;
+  shelf_style: ShelfStyleId;
+  hide_decorations: boolean;
+  last_login_bonus_date: string | null;
+  created_at: string;
+};
+
+export type InventoryItem = {
+  id: string;
+  user_id: string;
+  item_id: string;
+  acquired_at: string;
+  placed_on_shelf: Shelf | null;
+  placed_position: string | null;
+};
+
+export type CoinTransaction = {
+  id: string;
+  user_id: string;
+  delta: number;
+  reason: string;
+  related_book_id: string | null;
+  created_at: string;
+};
